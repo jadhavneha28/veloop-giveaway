@@ -1,0 +1,263 @@
+
+/* Global CSS */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #0b0b0f;
+  color: white;
+}
+
+/* Hero Section */
+.hero {
+  min-height: 580px;
+  padding: 90px 10%;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 50px;
+  text-align: left;
+}
+
+.hero-content {
+  text-align: left;
+}
+
+.hero-label {
+  display: inline-block;
+  color: #b6ff45;
+  border: 1px solid #526b2b;
+  background: #1a2113;
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  color: white;
+  font-size: 58px;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  color: #aaa;
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 480px;
+}
+
+.join-btn {
+  margin-top: 28px;
+  padding: 15px 28px;
+  background: #b6ff45;
+  color: #111;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.join-btn:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+/* Hero Illustration */
+.hero-illustration {
+  min-height: 330px;
+  padding: 40px 20px;
+  border: 1px solid #30303a;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #191923, #101015);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.gift-box {
+  font-size: 110px;
+  line-height: 1.2;
+  margin-bottom: 35px;
+}
+
+.hero-illustration h2 {
+  color: white;
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.hero-illustration p {
+  color: #aaa;
+  font-size: 15px;
+}
+
+/* Hero Mobile Responsive */
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 65px 7%;
+    text-align: center;
+    gap: 35px;
+  }
+
+  .hero-content {
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .hero p {
+    margin: auto;
+  }
+
+  .hero-illustration {
+    min-height: 260px;
+  }
+}
+
+
+/* Statistics Section */
+
+.statistics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 50px 10%;
+  background: #111116;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 30px 15px;
+  background: #191920;
+  border: 1px solid #292930;
+  border-radius: 12px;
+}
+
+.stat-card h2 {
+  color: #b6ff45;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.stat-card p {
+  color: #ccccd2;
+  font-size: 15px;
+}
+
+@media (max-width: 768px) {
+  .statistics {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 35px 7%;
+  }
+}
+
+
+/* Giveaway Cards Section */
+
+.giveaways {
+  padding: 70px 10%;
+  background: #0b0b0f;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-heading h2 {
+  color: white;
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.section-heading p {
+  color: #ccccd2;
+  font-size: 16px;
+}
+
+.giveaway-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.giveaway-card {
+  background: #191920;
+  border: 1px solid #292930;
+  border-radius: 14px;
+  padding: 35px 20px;
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.giveaway-card:hover {
+  transform: translateY(-8px);
+  border-color: #b6ff45;
+}
+
+.giveaway-card h3 {
+  color: white;
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.giveaway-card p {
+  color: #ccccd2;
+  font-size: 15px;
+  margin-bottom: 25px;
+}
+
+.giveaway-card button {
+  background: #b6ff45;
+  color: #111;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.giveaway-card button:hover {
+  background: white;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+  .giveaway-container {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading h2 {
+    font-size: 28px;
+  }
+
+  .giveaways {
+    padding: 50px 7%;
+  }
+}
+
+/* Giveaway Prize Images */
+
+.prize-image {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 20px;
+}
