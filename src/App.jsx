@@ -1,7 +1,6 @@
-
 import './App.css'
 import { useEffect, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate, BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import Hero from './components/Hero'
 import GiveawayCards from './components/GiveawayCards'
@@ -19,38 +18,49 @@ import GetEntries from './components/GetEntries'
 
 import giftBox2 from './assets/images/gift-box-2.png'
 
-import {
-  BrowserRouter,
-  Routes,
-  Route
-} from 'react-router-dom'
-
 // COMMON HEADER
 function CommonHeader() {
   const navigate = useNavigate()
   const location = useLocation()
 
-  const [isLoggedIn, setIsLoggedIn] = useState(
-    sessionStorage.getItem('isLoggedIn') === 'true'
-  )
+  const [authState, setAuthState] = useState(() => ({
+    pathname: location.pathname,
+    isLoggedIn: sessionStorage.getItem('isLoggedIn') === 'true',
+  }))
 
-  const [showProfile, setShowProfile] = useState(false)
+  const [profileOpenForPath, setProfileOpenForPath] = useState(null)
+
+  const isLoggedIn =
+    authState.pathname === location.pathname
+      ? authState.isLoggedIn
+      : sessionStorage.getItem('isLoggedIn') === 'true'
+
+  const showProfile = profileOpenForPath === location.pathname
 
   const userEmail = sessionStorage.getItem('userEmail') || ''
 
   useEffect(() => {
-    setIsLoggedIn(
-      sessionStorage.getItem('isLoggedIn') === 'true'
-    )
-    setShowProfile(false)
+    const syncAuth = () => {
+      setAuthState({
+        pathname: location.pathname,
+        isLoggedIn: sessionStorage.getItem('isLoggedIn') === 'true',
+      })
+      setProfileOpenForPath(null)
+    }
+
+    window.addEventListener('storage', syncAuth)
+    return () => window.removeEventListener('storage', syncAuth)
   }, [location.pathname])
 
   const handleLogout = () => {
     sessionStorage.removeItem('isLoggedIn')
     sessionStorage.removeItem('userEmail')
 
-    setIsLoggedIn(false)
-    setShowProfile(false)
+    setAuthState({
+      pathname: '/',
+      isLoggedIn: false,
+    })
+    setProfileOpenForPath(null)
 
     navigate('/', { replace: true })
   }
@@ -75,8 +85,13 @@ function CommonHeader() {
 
       <div className="common-header-actions">
         <button
+          type="button"
           className="profile-button"
-          onClick={() => setShowProfile(!showProfile)}
+          onClick={() =>
+            setProfileOpenForPath((prev) =>
+              prev === location.pathname ? null : location.pathname
+            )
+          }
         >
           <span className="profile-avatar">👤</span>
           <span>Profile</span>
@@ -96,20 +111,21 @@ function CommonHeader() {
             </div>
 
             <div className="profile-menu">
-              <button onClick={() => navigate('/wallet')}>
+              <button type="button" onClick={() => navigate('/wallet')}>
                 💰 My Wallet
               </button>
 
-              <button onClick={() => navigate('/get-entries')}>
+              <button type="button" onClick={() => navigate('/get-entries')}>
                 🎟️ My Entries
               </button>
 
-              <button onClick={() => navigate('/winners')}>
+              <button type="button" onClick={() => navigate('/winners')}>
                 🏆 My Prizes
               </button>
             </div>
 
             <button
+              type="button"
               className="profile-logout"
               onClick={handleLogout}
             >
