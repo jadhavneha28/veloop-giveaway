@@ -162,8 +162,6 @@ function GiveawaysPage() {
                 <span>REWARDS</span>
               </div>
             </div>
-
-            <span className="gv-pill">🎁 EXCLUSIVE GIVEAWAYS</span>
           </div>
 
           <img
@@ -179,6 +177,8 @@ function GiveawaysPage() {
           />
 
           <div className="gv-center">
+            <span className="gv-pill">🎁 EXCLUSIVE GIVEAWAYS</span>
+
             <h1>
               Giveaway <span>Section</span>
             </h1>
