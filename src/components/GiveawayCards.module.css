@@ -1,0 +1,417 @@
+
+/* =========================================
+   VELOOP - FEATURED GIVEAWAYS
+   PREMIUM REFERENCE DESIGN
+========================================= */
+
+.featuredSection {
+  width: 100%;
+  min-width: 0;
+  padding: 24px;
+  background: linear-gradient(145deg, #100f24, #0b0b1c);
+  border: 1px solid rgba(148, 92, 255, 0.22);
+  border-radius: 18px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* HEADER */
+
+.featuredHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.sectionLabel {
+  display: inline-block;
+  color: #c084fc;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.featuredHeader h2 {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 850;
+  margin: 8px 0;
+}
+
+.featuredHeader p {
+  color: #aaa8c4;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.viewAllButton {
+  flex-shrink: 0;
+  padding: 11px 17px;
+  color: #e9d5ff;
+  background: rgba(147, 51, 234, 0.13);
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.viewAllButton:hover {
+  background: linear-gradient(100deg, #9333ea, #5145ff);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(147, 51, 234, 0.3);
+}
+
+/* CARD GRID */
+
+.featuredGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+/* GIVEAWAY CARD */
+
+.featuredItem {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 13px;
+  background: linear-gradient(155deg, #17172f, #101023);
+  border: 1px solid rgba(139, 92, 246, 0.24);
+  border-radius: 13px;
+  transition: 0.3s ease;
+  overflow: hidden;
+}
+
+.featuredItem::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+  width: 70%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #a855f7,
+    transparent
+  );
+  opacity: 0.5;
+}
+
+.featuredItem:hover {
+  transform: translateY(-5px);
+  border-color: rgba(168, 85, 247, 0.8);
+  box-shadow: 0 10px 28px rgba(117, 56, 220, 0.2);
+}
+
+/* PRODUCT IMAGE */
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 155px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 13px;
+  padding: 10px;
+  background: radial-gradient(
+    circle,
+    rgba(132, 66, 255, 0.22),
+    rgba(40, 25, 75, 0.08) 65%,
+    transparent 80%
+  );
+  border-radius: 11px;
+  overflow: hidden;
+}
+
+.imageWrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 13px rgba(145, 70, 255, 0.25));
+  transition: transform 0.4s ease;
+}
+
+.featuredItem:hover .imageWrapper img {
+  transform: scale(1.07);
+}
+
+/* STATUS BADGES */
+
+.status {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  z-index: 2;
+}
+
+.active {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.17);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.upcoming {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.17);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.ended {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.17);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* JOINED STATUS */
+
+.joinedStatus {
+  align-self: flex-start;
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.13);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: 20px;
+  padding: 5px 9px;
+  font-size: 9px;
+  font-weight: 750;
+  margin-bottom: 8px;
+}
+
+/* PRODUCT DETAILS */
+
+.featuredItem h3 {
+  min-height: 24px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.4;
+  margin: 0 0 7px;
+}
+
+.description {
+  min-height: 36px;
+  color: #aaa8c4;
+  font-size: 10px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+/* PRIZE INFORMATION */
+
+.prizeInfo {
+  width: 100%;
+  padding: 9px;
+  margin-top: auto;
+  margin-bottom: 11px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(168, 85, 247, 0.13);
+  border-radius: 8px;
+}
+
+.prizeInfo p {
+  color: #b7b5cc;
+  font-size: 10px;
+  line-height: 1.6;
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.prizeInfo strong {
+  color: #e2c5ff;
+  font-weight: 750;
+}
+
+/* DETAILS BUTTON */
+
+.detailsButton {
+  width: 100%;
+  padding: 10px;
+  color: #ffffff;
+  background: linear-gradient(100deg, #9333ea, #5145ff);
+  border: none;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.detailsButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(147, 51, 234, 0.35);
+}
+
+/* EMPTY STATE */
+
+:global(.giveaway-empty-state) {
+  padding: 35px 15px;
+  text-align: center;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  border-radius: 12px;
+}
+
+:global(.giveaway-empty-state) p {
+  color: #aaa8c4;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+/* SKELETON */
+
+.skeletonCard {
+  min-width: 0;
+  padding: 13px;
+  background: #15152b;
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  border-radius: 13px;
+}
+
+.skeletonImage,
+.skeletonTitle,
+.skeletonText,
+.skeletonButton {
+  background: linear-gradient(
+    90deg,
+    #19172f 25%,
+    #30254c 50%,
+    #19172f 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s infinite linear;
+  border-radius: 7px;
+}
+
+.skeletonImage {
+  width: 100%;
+  height: 145px;
+  margin-bottom: 14px;
+}
+
+.skeletonTitle {
+  width: 75%;
+  height: 17px;
+  margin-bottom: 12px;
+}
+
+.skeletonText {
+  width: 100%;
+  height: 10px;
+  margin-bottom: 10px;
+}
+
+.skeletonButton {
+  width: 100%;
+  height: 35px;
+  margin-top: 15px;
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+  .featuredGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .featuredSection {
+    padding: 15px;
+  }
+
+  .featuredHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .featuredHeader h2 {
+    font-size: 21px;
+  }
+
+  .featuredGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .featuredItem {
+    padding: 14px;
+  }
+
+  .imageWrapper {
+    height: 180px;
+  }
+
+  .featuredItem h3 {
+    font-size: 15px;
+    min-height: auto;
+  }
+
+  .description {
+    min-height: auto;
+    font-size: 11px;
+  }
+
+  .viewAllButton {
+    width: 100%;
+  }
+
+  .prizeInfo {
+    padding: 10px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .featuredSection {
+    padding: 11px;
+  }
+
+  .featuredGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonImage,
+  .skeletonTitle,
+  .skeletonText,
+  .skeletonButton {
+    animation: none;
+  }
+
+  .featuredItem,
+  .detailsButton,
+  .viewAllButton,
+  .imageWrapper img {
+    transition: none;
+  }
+}

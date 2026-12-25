@@ -1,0 +1,105 @@
+
+/* =========================================
+   TRUST SECTION - VELOOP PREMIUM DESIGN
+========================================= */
+
+.trustSection {
+  width: 100%;
+  padding: 30px 5%;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(126, 34, 206, 0.13), transparent 55%),
+    #0c0c20;
+  color: white;
+}
+
+.trustGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.trustCard {
+  min-width: 0;
+  background: linear-gradient(145deg, #19172f, #101024);
+  padding: 25px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.trustCard:hover {
+  transform: translateY(-5px);
+  border-color: #a855f7;
+  box-shadow: 0 10px 25px rgba(168, 85, 247, 0.16);
+}
+
+.trustIcon {
+  font-size: 32px;
+  margin-bottom: 13px;
+}
+
+.trustCard h3 {
+  color: #c084fc;
+  font-size: 17px;
+  font-weight: 750;
+  margin-bottom: 10px;
+}
+
+.trustCard p {
+  color: #b7b5cc;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .trustGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .trustSection {
+    padding: 25px 5%;
+  }
+
+  .trustGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .trustCard {
+    padding: 20px 12px;
+  }
+
+  .trustIcon {
+    font-size: 28px;
+  }
+
+  .trustCard h3 {
+    font-size: 14px;
+  }
+
+  .trustCard p {
+    font-size: 11px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 360px) {
+  .trustGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .trustCard {
+    transition: none;
+  }
+}

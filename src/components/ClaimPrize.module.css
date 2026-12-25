@@ -1,0 +1,163 @@
+
+.claimContainer {
+  width: 100%;
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 28px;
+  background: #181820;
+  border: 1px solid #30303b;
+  border-radius: 14px;
+  color: #ffffff;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.claimContainer h2 {
+  text-align: center;
+  color: #a6ff35;
+  margin: 0 0 12px;
+  font-size: 25px;
+}
+
+.description {
+  color: #b7b5c5;
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.claimContainer form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.claimContainer label {
+  color: #e5e5ed;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.claimContainer input,
+.claimContainer textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #444451;
+  border-radius: 7px;
+  background: #101016;
+  color: #ffffff;
+  font-size: 14px;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.claimContainer input::placeholder,
+.claimContainer textarea::placeholder {
+  color: #858392;
+}
+
+.claimContainer input:focus,
+.claimContainer textarea:focus {
+  outline: none;
+  border-color: #a6ff35;
+  box-shadow: 0 0 0 2px rgba(166, 255, 53, 0.15);
+}
+
+.claimContainer textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.submitButton {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #a6ff35;
+  color: #111111;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.submitButton:hover {
+  background: #91e52b;
+  transform: translateY(-1px);
+}
+
+.submitButton:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.errorMessage {
+  color: #ff7777;
+  background: rgba(255, 80, 80, 0.08);
+  border: 1px solid rgba(255, 80, 80, 0.3);
+  border-radius: 7px;
+  padding: 10px;
+  font-size: 13px;
+  margin: 5px 0;
+  line-height: 1.5;
+}
+
+/* Claim Status Messages */
+.statusMessage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 150px;
+  padding: 24px;
+  background: #17351d;
+  border: 1px solid #477d39;
+  border-radius: 12px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.statusMessage h3 {
+  color: #a6ff35;
+  font-size: 21px;
+  margin: 0 0 12px;
+}
+
+.statusMessage p {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .claimContainer {
+    padding: 18px;
+    margin: 20px auto;
+  }
+
+  .claimContainer h2 {
+    font-size: 22px;
+  }
+
+  .statusMessage {
+    padding: 18px;
+  }
+
+  .statusMessage h3 {
+    font-size: 18px;
+  }
+}

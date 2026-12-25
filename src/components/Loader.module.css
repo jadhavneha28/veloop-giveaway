@@ -1,0 +1,134 @@
+
+.loaderOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #111116;
+}
+
+.loaderContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.giftLoader {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  margin-bottom: 25px;
+  animation: giftBounce 1.2s ease-in-out infinite;
+}
+
+.giftBox {
+  position: absolute;
+  bottom: 5px;
+  left: 10px;
+  width: 70px;
+  height: 52px;
+  background: #a6ff35;
+  border-radius: 6px;
+}
+
+.giftLid {
+  position: absolute;
+  top: 20px;
+  left: 5px;
+  width: 80px;
+  height: 18px;
+  background: #c4ff75;
+  border-radius: 5px;
+  z-index: 2;
+  animation: lidMove 1.2s ease-in-out infinite;
+}
+
+.giftRibbon {
+  position: absolute;
+  top: 20px;
+  left: 38px;
+  width: 14px;
+  height: 62px;
+  background: #ffffff;
+  z-index: 3;
+  border-radius: 3px;
+}
+
+.loaderContent h2 {
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.loaderContent h2 span {
+  color: #a6ff35;
+}
+
+.loaderContent p {
+  color: #c5c5ce;
+  font-size: 15px;
+}
+
+.loadingDots {
+  display: flex;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.loadingDots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #a6ff35;
+  animation: dotPulse 0.8s ease-in-out infinite alternate;
+}
+
+.loadingDots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loadingDots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes giftBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes lidMove {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-5deg);
+  }
+}
+
+@keyframes dotPulse {
+  from {
+    opacity: 0.3;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .giftLoader,
+  .giftLid,
+  .loadingDots span {
+    animation: none;
+  }
+}
